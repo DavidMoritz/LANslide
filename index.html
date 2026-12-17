@@ -816,7 +816,9 @@
       <div class="heist">
         <span class="heist-label">The Ocean's Eleven scenario</span>
         <h4>&ldquo;What if someone swaps the device during transport?&rdquo;</h4>
-        <p>They'd need to obtain the voter roll for that precinct, build a counterfeit Raspberry Pi with a matching hardware serial, run a fake election with plausible voting patterns, intercept the sealed case in transit, swap it without breaking the tamper-evident seal, and do it all without a single witness or camera catching them. And even if they pulled it off? The device attestation fails at the clerk's office and the fraud is caught before anything is published. Oh, and they only shifted one precinct &mdash; a couple points at most.</p>
+        <p>First, the swap has to happen <em>twice</em> &mdash; steal the real device out of the sealed case and put the fake one in, all without breaking the tamper-evident seal or being seen by witnesses or cameras. They'd also need the voter roll for that precinct, a counterfeit Pi with a matching hardware serial, and a fake election with plausible voting patterns.</p>
+        <p>But suppose they pull all of that off. The device attestation still fails at the clerk's office. And even if it somehow didn't? Every voter is holding a receipt card with their vote's cryptographic hash. The moment <em>any</em> voter from that precinct looks up their hash and doesn't find it in the published Merkle tree, the fraud is exposed. One voter. That's all it takes.</p>
+        <p>Oh, and they only shifted one precinct &mdash; a couple of points at most.</p>
         <p class="kicker">They'd be better off using that effort campaigning.</p>
       </div>
     </div>
