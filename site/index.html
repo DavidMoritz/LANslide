@@ -639,7 +639,7 @@
     <div class="container">
       <h1 class="hero-brand"><span class="lan">LAN</span>slide</h1>
       <p class="hero-tagline">Won by a LANslide &mdash; every ballot sealed.</p>
-      <p class="hero-desc">Open-source verifiable voting with instant results. Portable, air-gapped, and auditable by anyone &mdash; forever.</p>
+      <p class="hero-desc">Open-source verifiable voting. Portable, air-gapped, and auditable by anyone &mdash; forever.</p>
     </div>
   </header>
 
@@ -737,8 +737,8 @@
       <div class="cards">
         <div class="card">
           <span class="card-label">Cost</span>
-          <h3><span class="highlight">$150</span> per location</h3>
-          <p>A Raspberry Pi, a WiFi router, and a carrying case. Compare to $3,500+ per unit for proprietary voting machines &mdash; plus storage, maintenance, and transport.</p>
+          <h3>Under <span class="highlight">$400</span> per location</h3>
+          <p>A Raspberry Pi, a WiFi router, a monitor, a printer, and a carrying case. Reusable every election. Compare to $3,500+ per unit for proprietary voting machines &mdash; plus storage, maintenance contracts, and licensing fees.</p>
         </div>
         <div class="card">
           <span class="card-label">Ownership</span>
@@ -754,6 +754,11 @@
           <span class="card-label">Trust</span>
           <h3>Verifiable</h3>
           <p>Every vote published by code (not by name) after the election closes. Download the data, run the count yourself, get the same answer. Anyone can audit &mdash; forever.</p>
+        </div>
+        <div class="card">
+          <span class="card-label">Access</span>
+          <h3>Accessible by default</h3>
+          <p>Voters use their own phones with their own accessibility settings &mdash; screen readers, large text, voice control. The ballot is a standard web page that works with assistive technology out of the box. Shared tablets and volunteer assistance available for anyone who needs them.</p>
         </div>
         <div class="card">
           <span class="card-label">Integrity</span>
@@ -800,7 +805,7 @@
         </div>
       </div>
 
-      <p class="verification-quote">&ldquo;The election runs for a week. The results are verifiable forever.&rdquo;</p>
+      <p class="verification-quote">&ldquo;The election concludes in a day. The results are verifiable forever.&rdquo;</p>
 
       <div class="heist">
         <span class="heist-label">The Ocean's Eleven scenario</span>
@@ -835,12 +840,12 @@
           <p>The sealed case is transported to the city clerk's secure location &mdash; just like a ballot box. Witnessed, logged, chain of custody documented.</p>
         </div>
         <div class="custody-step custody-highlight">
-          <h3>Clerk witnesses verification</h3>
-          <p>At the secure location, the clerk connects the Pi to a network. Cryptographic seals are verified, vote integrity is confirmed, and the clerk authorizes the upload. A human in authority says &ldquo;go.&rdquo;</p>
+          <h3>Data extracted offline</h3>
+          <p>At the secure location, vote data is pulled from each Pi. The Merkle tree is assembled &mdash; all batches, all locations, one root hash. The election is concluded before anything touches the internet.</p>
         </div>
         <div class="custody-step">
-          <h3>Results go public</h3>
-          <p>Votes are published (by code, not by name). The blockchain seal is anchored. From this moment forward, anyone in the world can independently verify the results.</p>
+          <h3>Results and audit trail go public</h3>
+          <p>The organizer uploads the full audit package: every vote (by code, not by name), the Merkle tree, and the blockchain anchor. Results and verification land at the same time. From this moment forward, anyone in the world can independently verify &mdash; and recount &mdash; the election.</p>
         </div>
       </div>
 
@@ -912,9 +917,9 @@
             <td>Varies</td>
           </tr>
           <tr>
-            <td>Results speed</td>
-            <td><strong>Instant</strong></td>
-            <td>Hours to days</td>
+            <td>Results</td>
+            <td><strong>Ready on publication</strong></td>
+            <td>Hours to days of counting</td>
           </tr>
         </tbody>
       </table>

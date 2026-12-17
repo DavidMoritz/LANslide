@@ -90,8 +90,10 @@ appliance that needs nothing from the outside world to run an election.
 - Raspberry Pi (runs the voting server)
 - Travel WiFi router (creates the local network)
 - Ethernet cable (connects Pi to router)
-- Thermal receipt printer (prints QR code cards on demand)
-- Optional: HDMI display (live results)
+- Printer (prints QR code cards on demand — thermal receipt, label, or
+  standard inkjet; any printer that the Pi can talk to works)
+- HDMI display (for the check-in volunteer's interface)
+- Mouse or keyboard (to generate codes / operate the interface)
 - Optional: shared tablets (for voters without smartphones)
 - Pelican case (transport and tamper-evident storage)
 
@@ -102,7 +104,8 @@ Everything fits in one carrying case. Setup takes 15-20 minutes.
 Each vote is identified by an **ephemeral vote code** — a short random string
 generated on the Pi at the moment a check-in volunteer presses "Print."
 
-**On-site printing, not pre-generated.** Codes are created on demand because:
+**On-site generation, not pre-generated.** Codes are created on demand
+because:
 
 - The code is assigned to the current open batch at generation time
 - No inventory of live codes sitting in a stack before voters arrive
@@ -111,11 +114,20 @@ generated on the Pi at the moment a check-in volunteer presses "Print."
   process (ID check, voter roll, sign-in sheet) happens before the volunteer
   presses print, and LANslide never sees or stores who the voter is
 
-The printed card contains:
+The card contains:
 
 - A QR code encoding the vote code (used to open the ballot and to verify
   after the election)
 - The batch ID (human-readable, printed text)
+
+**Print or screen.** The default is a printed card from whatever printer
+is available. If no printer is available or the printer fails, the system
+shows the QR code and batch ID on screen — the voter photographs it. The
+system doesn't care whether the code lives on paper or in a photo.
+
+This means a printer is not a hard requirement — but a monitor and
+input device (mouse or keyboard) are always needed for the check-in
+volunteer to operate the interface and generate codes.
 
 **One code = one vote.** A voter can re-scan and resubmit as many times as
 they want before the batch seals. Each submission replaces the previous one.
@@ -194,6 +206,18 @@ batch at any location is altered, the root changes.
 
 The tree is published alongside the vote data so third parties can verify
 the integrity of any individual batch or the election as a whole.
+
+### Blockchain Anchor
+
+After the Merkle tree is built, the root hash is written to a public
+blockchain (e.g., Bitcoin or Ethereum) as a permanent, timestamped record.
+This is a single transaction costing less than $0.01.
+
+The Merkle tree proves the data is internally consistent — if any vote
+changes, the root changes. The blockchain anchor proves the root existed
+at a specific time and hasn't been altered since. Together: anyone can
+verify the data matches, and no one — not even the organizer — can
+silently alter it after publication.
 
 ## Verification
 
@@ -281,6 +305,88 @@ by combining all subtrees. The math is the same at every level.
 The work is distributed. No single person handles more than ~30 devices.
 The conveyor belt works the same at every level — the only difference is
 what the SD card image contains (location software vs. district software).
+
+## Accessibility
+
+LANslide is designed to be highly accessible. Voters use their own
+phones, which already have their personal accessibility settings —
+screen readers, large text, high contrast, voice control. The ballot
+is a standard web page built with semantic HTML, so assistive
+technology works out of the box.
+
+For voters who need additional help, shared tablets and volunteer
+assistance are available at every location. Curbside voting is
+supported — the ballot loads on WiFi, a volunteer carries the tablet
+to the voter, and returns it for submission. Multiple languages are
+configurable by the organizer.
+
+## Provisional Ballots
+
+When a voter's eligibility can't be confirmed at check-in, the volunteer
+hits "Print Provisional." The system prints two things:
+
+1. **The voter's QR card** — identical to any other voter's card
+2. **A matching code** — a sticker, tear-off strip, or second slip
+
+The organizer attaches the matching code to their own provisional
+paperwork (name, address, reason). LANslide does not store the voter's
+identity — it only knows the vote code is provisional.
+
+Provisional votes go into a separate batch that does not seal until
+the organizer resolves all provisionals. The organizer verifies
+eligibility through their own process, then provides LANslide a list
+of rejected codes. Those votes are removed. The provisional batch
+seals, shuffles, and hashes like any other.
+
+LANslide stays identity-blind. The matching code on the organizer's
+paper is the only bridge between the vote and the voter — and it
+never enters LANslide's data.
+
+### Early Publication
+
+The organizer can publish results before provisionals are resolved.
+The provisional votes are already cast — the system has the actual
+data. It computes the worst-case outcome across all possible subsets
+of rejections: for every combination of provisionals that could be
+removed, does the result change? If no combination flips the outcome,
+the organizer publishes — the election is called.
+
+The provisional batch stays open. The organizer resolves them on
+their own timeline. When done, the batch seals, the Merkle tree is
+updated, the new root is anchored and uploaded. The results page
+gets a quiet update. The historical record is complete, but the
+outcome never changed.
+
+If provisionals *could* affect the outcome, the system identifies
+exactly which ones matter: "50 provisionals, 10 could affect the
+result — resolve these 10 first." The organizer prioritizes the
+outcome-critical provisionals, calls the election as soon as those
+are resolved, and works through the rest on their own timeline for
+the historical record.
+
+## Statewide and Beyond
+
+Each county runs its own LANslide election independently — same air gap,
+same chain of custody, same Merkle tree. The county's election is complete
+and concluded locally. Physical transport stays local (location → district
+→ county). From county to state, it's digital: the county publishes its
+audit package, and the state aggregates the published county Merkle roots
+into a state-level tree.
+
+```
+State (aggregates published county data)
+└── Counties (each an independent LANslide organizer)
+    └── Districts (middle-pis, physical collection)
+        └── Locations (location-pis, physical transport)
+```
+
+**"% reporting"** maps to counties publishing. 0% until the first county
+uploads. Each county's results are independently verifiable the moment
+they go public — not just a number on a screen, but a full dataset anyone
+can recount.
+
+No Pi needs to drive to the state capital. The air gap protects the
+election. The internet distributes the proof.
 
 ## Three Modes
 
