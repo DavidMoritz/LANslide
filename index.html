@@ -333,6 +333,54 @@
       color: #fff;
     }
 
+    /* ---- Heist Scenarios ---- */
+
+    .heist {
+      margin-top: 40px;
+      padding: 28px 28px 24px;
+      background: #fefcf3;
+      border: 1px solid #e8dfc0;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .heist-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .heist h4 {
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .heist p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .heist p:last-child {
+      margin-bottom: 0;
+    }
+
+    .heist .kicker {
+      font-weight: 700;
+      color: var(--navy);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e8dfc0;
+      margin-bottom: 0;
+    }
+
     /* ---- Chain of Custody ---- */
 
     .custody-timeline {
@@ -671,6 +719,13 @@
           <p>Cryptographic fingerprints anchored to a public blockchain. If anyone changes a single vote after the fact, the seal breaks. Cost: less than $0.01 per election.</p>
         </div>
       </div>
+
+      <div class="heist">
+        <span class="heist-label">The Ocean's Eleven scenario</span>
+        <h4>&ldquo;What if a hacker breaks into the system remotely?&rdquo;</h4>
+        <p>They can't. The device isn't on the internet. There's no ethernet port connected, no cellular modem, no Bluetooth. The Pi creates its own isolated WiFi network that exists only in that room. To hack this system remotely, you'd first need to invent teleportation.</p>
+        <p class="kicker">They'd be better off using that effort campaigning.</p>
+      </div>
     </div>
   </section>
 
@@ -704,6 +759,13 @@
       </div>
 
       <p class="verification-quote">&ldquo;The election runs for a week. The results are verifiable forever.&rdquo;</p>
+
+      <div class="heist">
+        <span class="heist-label">The Ocean's Eleven scenario</span>
+        <h4>&ldquo;What if someone changes the votes after the election?&rdquo;</h4>
+        <p>Every vote has a cryptographic fingerprint. Those fingerprints are chained together in a Merkle tree and anchored to a public blockchain. Change one vote and the entire hash chain breaks &mdash; visibly, publicly, irreversibly. You'd need to simultaneously rewrite the blockchain, replace every voter's receipt card, and convince every independent auditor who already downloaded the data to forget what they saw.</p>
+        <p class="kicker">They'd be better off using that effort campaigning.</p>
+      </div>
     </div>
   </section>
 
@@ -748,6 +810,13 @@
       <div class="custody-callout" style="margin-top: 16px;">
         <strong>Distributed by design</strong>
         Each precinct is an independent, self-contained unit. Even a sophisticated attacker who somehow swapped a device would only affect one precinct &mdash; shifting the overall result by a couple of points at most. And the device fingerprint wouldn't match the pre-registered attestation, so the tampering would be caught before a single vote is published.
+      </div>
+
+      <div class="heist">
+        <span class="heist-label">The Ocean's Eleven scenario</span>
+        <h4>&ldquo;What if someone swaps the device during transport?&rdquo;</h4>
+        <p>They'd need to obtain the voter roll for that precinct, build a counterfeit Raspberry Pi with a matching hardware serial, run a fake election with plausible voting patterns, intercept the sealed case in transit, swap it without breaking the tamper-evident seal, and do it all without a single witness or camera catching them. And even if they pulled it off? The device attestation fails at the clerk's office and the fraud is caught before anything is published. Oh, and they only shifted one precinct &mdash; a couple points at most.</p>
+        <p class="kicker">They'd be better off using that effort campaigning.</p>
       </div>
     </div>
   </section>
@@ -819,6 +888,13 @@
         </div>
 
         <p>No system is perfect. Paper ballots have spoiled ballots and lost boxes. Electronic voting machines are closed-source black boxes. LANslide's difference: <strong>it's auditable by anyone, forever.</strong></p>
+
+        <div class="heist" style="text-align: left;">
+          <span class="heist-label">The Ocean's Eleven scenario</span>
+          <h4>&ldquo;What if the developer hid a backdoor in the code?&rdquo;</h4>
+          <p>The code is public on GitHub. Every line, every commit, every change &mdash; visible to anyone. The city can hire any independent security firm to audit it. Computer science students can review it for a class project. The counting algorithm is simple enough that a spreadsheet can verify the results. You can't hide a backdoor in a glass house.</p>
+          <p class="kicker">They'd be better off using that effort campaigning.</p>
+        </div>
 
         <div style="margin-top: 32px;">
           <a href="https://github.com/DavidMoritz/rcv" class="btn btn-outline">View on GitHub</a>
