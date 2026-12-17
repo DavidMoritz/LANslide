@@ -129,10 +129,35 @@ This means a printer is not a hard requirement — but a monitor and
 input device (mouse or keyboard) are always needed for the check-in
 volunteer to operate the interface and generate codes.
 
-**One code = one vote.** A voter can re-scan and resubmit as many times as
-they want before the batch seals. Each submission replaces the previous one.
-This is how "I made a mistake" is handled — not by voiding and reprinting,
-but by re-scanning.
+**One code = one vote.** A voter can re-scan and resubmit as many times
+as they want while still in the building. Each submission replaces the
+previous one.
+
+**One active session per code.** The first scan opens a session. Any
+subsequent scan of the same code is blocked: "Session in progress."
+If a voter reports a blocked scan, the check-in volunteer voids the
+code and prints a fresh one — killing any unauthorized session.
+
+**Vote locks at the exit check.** When the exit worker confirms the
+"You Voted!" screen, the code is finalized. No further re-scans are
+accepted. This prevents vote-selling: a voter can't submit, pass the
+exit check, leave, and sell the code to someone who overwrites the vote.
+
+**Void and reprint.** If a voter needs to change their vote after the
+exit check, the exit worker sends them back to the check-in table.
+The check-in volunteer voids the old code and prints a fresh one.
+The old code is permanently dead. The voter re-votes with the new
+card and goes through the exit check again.
+
+**Voiding vs. the box.** Voiding kills the vote — the code is dead
+and the vote is removed from the batch. The box is for physical
+cards collected by the exit worker or returned for any reason. Cards
+in the box may or may not have votes behind them — the box is just
+a container for reconciliation, not an action on the vote.
+
+At the end of the day, the numbers must reconcile: codes generated
+= votes cast + voided codes + cards in the box. If the count
+doesn't balance, something is wrong.
 
 ## Batches
 
