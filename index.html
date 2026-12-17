@@ -815,9 +815,10 @@
 
       <div class="heist">
         <span class="heist-label">The Ocean's Eleven scenario</span>
-        <h4>&ldquo;What if someone swaps the device during transport?&rdquo;</h4>
-        <p>First, the swap has to happen <em>twice</em> &mdash; steal the real device out of the sealed case and put the fake one in, all without breaking the tamper-evident seal or being seen by witnesses or cameras. They'd also need the voter roll for that precinct, a counterfeit Pi with a matching hardware serial, and a fake election with plausible voting patterns.</p>
-        <p>But suppose they pull all of that off. The device attestation still fails at the clerk's office. And even if it somehow didn't? Every voter is holding a receipt card with their vote's cryptographic hash. The moment <em>any</em> voter from that precinct looks up their hash and doesn't find it in the published Merkle tree, the fraud is exposed. One voter. That's all it takes.</p>
+        <h4>&ldquo;What if someone intercepts the device during transport?&rdquo;</h4>
+        <p>If they swap in a counterfeit device, the hardware attestation fails at the clerk's office. Done.</p>
+        <p>So the smarter play: steal the real device, tamper with the votes, put it back. That means breaking the tamper-evident seal <em>twice</em> &mdash; once to take it out, once to reseal it &mdash; without witnesses or cameras noticing. And they'd need to crack the encryption on the vote data to alter it.</p>
+        <p>But suppose they pull all of that off. The device passes attestation because it's the same hardware. The clerk publishes the results. It looks clean &mdash; until voters start checking their receipts. Every voter is holding a card with their vote's cryptographic hash. The moment <em>any one of them</em> looks it up and it doesn't match what was published, the entire precinct is flagged. One voter. That's all it takes.</p>
         <p>Oh, and they only shifted one precinct &mdash; a couple of points at most.</p>
         <p class="kicker">They'd be better off using that effort campaigning.</p>
       </div>
