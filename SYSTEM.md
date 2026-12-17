@@ -220,6 +220,68 @@ election, arriving at the same results.
 | Insider reads how someone voted | Code-to-vote mapping destroyed at seal time. Votes shuffled. No timestamps in batch. |
 | Transport tampered | Sealed case, tamper-evident seals, witnessed handoff, chain-of-custody log. |
 
+## Scaling: Hierarchical Provisioning
+
+A small election (school board, union vote, neighborhood council) needs 1-2
+Pis. A city like Santa Monica (~93k population, 5-8 vote centers) needs
+about 10. The organizer provisions them all at a single table.
+
+For large elections, this doesn't scale — LA County has 648 vote centers.
+One person can't flash 648 SD cards, and one collection point can't receive
+648 sealed cases on election night.
+
+### The Middle-Pi
+
+LANslide supports a hierarchical tree of devices:
+
+```
+1 Organizer
+└── 20 District Pis (middle-pis)
+    └── ~30 Location Pis each
+```
+
+A **middle-pi** runs the organizer software scoped to its region. It is the
+same hardware as a location Pi, just a different role. The organizer creates
+the election and provisions 20 middle-pis. Each district operator takes
+their middle-pi and provisions ~30 location-pis using the same conveyor
+belt workflow: plug, label, flash, next.
+
+This maps to how large elections already work physically. Precincts
+transport ballot boxes to a district collection point. Districts transport
+to county headquarters. The middle-pi *is* the district collection point.
+
+### Post-Election Collection (Hierarchical)
+
+1. **Polls close.** Location-pis are sealed and transported to their
+   district's middle-pi collection point.
+2. **District aggregation.** The middle-pi operator extracts data from
+   each location-pi, verifies attestation keys, and builds a **subtree**
+   — a Merkle tree covering that district's locations and batches. The
+   subtree is sealed.
+3. **County aggregation.** Middle-pis (or their data) are transported to
+   the organizer. The organizer verifies each middle-pi's attestation
+   key, combines the subtrees into the **full Merkle tree**, and
+   produces the election root hash.
+4. **Election is called.** Results are final.
+5. **Audit package published.**
+
+The Merkle tree naturally supports this — subtrees compose. A district's
+subtree can be independently verified, and the full tree can be verified
+by combining all subtrees. The math is the same at every level.
+
+### Provisioning at Scale
+
+| Election Size | Locations | Organizer provisions | District operators provision |
+|---|---|---|---|
+| Small town | 1-2 | 1-2 location-pis | — |
+| City (93k) | 5-8 | 5-8 location-pis | — |
+| Large city (1M) | ~60 | ~6 middle-pis | ~10 location-pis each |
+| County (10M) | ~650 | ~20 middle-pis | ~30 location-pis each |
+
+The work is distributed. No single person handles more than ~30 devices.
+The conveyor belt works the same at every level — the only difference is
+what the SD card image contains (location software vs. district software).
+
 ## Three Modes
 
 | Mode | Network | Hardware | Use Case |
