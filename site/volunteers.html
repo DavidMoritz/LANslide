@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volunteer Guide — LANslide</title>
-  <meta name="description" content="Day-of instructions for LANslide election volunteers: setup, voter flow, batch management, closing procedures, and troubleshooting.">
+  <meta name="description" content="Day-of instructions for LANslide election volunteers: site managers, check-in workers, and exit workers. Setup, voter flow, closing procedures, and troubleshooting.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>
     *, *::before, *::after {
@@ -83,10 +83,6 @@
       padding: 56px 0;
     }
 
-    section:nth-child(even) {
-      background: var(--bg-alt);
-    }
-
     /* ---- Hero (compact) ---- */
 
     .hero {
@@ -133,6 +129,94 @@
 
     p {
       margin-bottom: 14px;
+    }
+
+    /* ---- Position overview cards ---- */
+
+    .positions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .position-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px 24px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .position-card:hover {
+      border-color: var(--civic-blue);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .position-card .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .position-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .position-card p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .position-card .card-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--civic-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ---- Role header ---- */
+
+    .role-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .role-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--navy);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* ---- Subsection spacing ---- */
+
+    .subsection {
+      margin-top: 40px;
+    }
+
+    .subsection:first-of-type {
+      margin-top: 0;
+    }
+
+    .subsection h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
     }
 
     /* ---- Checklist ---- */
@@ -236,7 +320,7 @@
       margin-bottom: 6px;
     }
 
-    section:nth-child(even) .callout {
+    section:nth-of-type(even) .callout {
       background: #fff;
     }
 
@@ -360,6 +444,11 @@
         padding: 40px 0;
       }
 
+      .positions-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
       .trouble-table {
         font-size: 0.85rem;
       }
@@ -383,23 +472,59 @@
   <!-- Hero -->
   <header class="hero">
     <h1>Volunteer Guide</h1>
-    <p>Day-of instructions for running a LANslide voting location. Setup, voter flow, closing &mdash; everything you need.</p>
+    <p>Day-of instructions for running a LANslide voting location. Find your position and see exactly what you need to know.</p>
   </header>
 
-  <!-- Setup -->
+  <!-- Positions Overview -->
   <section>
     <div class="container">
-      <h2>Setup (Before Polls Open)</h2>
+      <h2>Your Position</h2>
+      <p class="section-subtitle">Every voting location has three roles. Find yours below.</p>
+
+      <div class="positions-grid">
+        <a href="#site-manager" class="position-card">
+          <div class="card-icon">&#x1f4cb;</div>
+          <h3>Site Manager</h3>
+          <p>Owns the location end-to-end: hardware setup, batch management, closing, and transport.</p>
+          <span class="card-link">Jump to section &darr;</span>
+        </a>
+        <a href="#check-in" class="position-card">
+          <div class="card-icon">&#x1f4c7;</div>
+          <h3>Check-in &amp; Printing</h3>
+          <p>The front table: verify identity, print QR code cards, and help voters get started.</p>
+          <span class="card-link">Jump to section &darr;</span>
+        </a>
+        <a href="#exit-worker" class="position-card">
+          <div class="card-icon">&#x1f6aa;</div>
+          <h3>Exit Worker</h3>
+          <p>The exit door: check for the &ldquo;You Voted!&rdquo; screen and collect unsubmitted cards.</p>
+          <span class="card-link">Jump to section &darr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SITE MANAGER                                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Site Manager: Setup -->
+  <section id="site-manager">
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Site Manager</span>
+        <h2>Setup (Before Polls Open)</h2>
+      </div>
       <p class="section-subtitle">Allow 15&ndash;20 minutes. It's just a Pi and a router.</p>
 
       <ul class="checklist">
-        <li><strong>Unpack the Pelican case.</strong> You'll find the Raspberry Pi, a travel router, an ethernet cable, power supplies, and QR code cards.</li>
+        <li><strong>Unpack the Pelican case.</strong> You'll find the Raspberry Pi, a travel router, an ethernet cable, a thermal receipt printer, and power supplies.</li>
         <li><strong>Connect the Pi to the router via ethernet.</strong> Short cable, plug both ends in.</li>
         <li><strong>Power on the router, then the Pi.</strong> Give it about 60 seconds to boot.</li>
         <li><strong>Optional: connect HDMI.</strong> If there's a TV or monitor, plug it in for a live results display.</li>
         <li><strong>Optional: set up shared tablets.</strong> For voters who don't have smartphones. Connect each tablet to the voting WiFi network.</li>
         <li><strong>Verify the system is running.</strong> Connect your phone to the voting WiFi. The captive portal should open automatically with the ballot page. If it doesn't, open any URL in your browser &mdash; the system will redirect you.</li>
-        <li><strong>Set out QR code cards at the check-in table.</strong> These are issued to voters as they check in.</li>
+        <li><strong>Set up the printer at the check-in table.</strong> Connect it to the Pi. The check-in volunteer will print a QR code card for each voter on demand.</li>
       </ul>
 
       <div class="callout">
@@ -409,39 +534,13 @@
     </div>
   </section>
 
-  <!-- Voter Flow -->
+  <!-- Site Manager: Batch Management -->
   <section>
     <div class="container">
-      <h2>Voter Flow</h2>
-      <p class="section-subtitle">The whole process takes under 2 minutes per voter.</p>
-
-      <ol class="flow">
-        <li>
-          <strong>Check in.</strong> Verify the voter's identity using whatever process the organizer has established (ID, voter roll, registration list). This step is entirely the organizer's process &mdash; LANslide doesn't handle identity verification.
-        </li>
-        <li>
-          <strong>Issue a card.</strong> Hand the voter a QR code card with a batch ID. This is their ballot and their receipt &mdash; they'll take it home.
-        </li>
-        <li>
-          <strong>Direct to the voting area.</strong> The voter scans the QR code on the LAN. The ballot opens instantly on their phone &mdash; no app to install, no account to create. If they need help connecting to WiFi, assist them (the QR on the poster auto-joins the network).
-        </li>
-        <li>
-          <strong>Exit check.</strong> When the voter leaves, they show their phone to the exit volunteer. A large "You Voted!" screen should be visible &mdash; you can spot it from across the room.
-          <span class="note">No "You Voted!" screen? Ask: "Would you like help submitting your vote?" If they decline or are leaving without voting, request the card back. Unsubmitted cards do not leave the building.</span>
-        </li>
-      </ol>
-
-      <div class="callout">
-        <strong>Why collect unsubmitted cards?</strong>
-        A card that leaves the building without a submitted vote is a loose end. It could be used by someone else, or it could cause confusion during verification. The exit check catches honest mistakes &mdash; the voter who got confused, closed the browser, or thought they submitted but didn't. It's a one-second interaction that prevents disenfranchisement.
+      <div class="role-header">
+        <span class="role-label">Site Manager</span>
+        <h2>Batch Management</h2>
       </div>
-    </div>
-  </section>
-
-  <!-- Batch Management -->
-  <section>
-    <div class="container">
-      <h2>Batch Management</h2>
       <p class="section-subtitle">The system handles this automatically. Here's what's happening behind the scenes.</p>
 
       <ul class="checklist">
@@ -459,10 +558,13 @@
     </div>
   </section>
 
-  <!-- Closing -->
+  <!-- Site Manager: Closing -->
   <section>
     <div class="container">
-      <h2>Closing (After Last Voter)</h2>
+      <div class="role-header">
+        <span class="role-label">Site Manager</span>
+        <h2>Closing &amp; Transport</h2>
+      </div>
       <p class="section-subtitle">Secure the device for transport to the organizer.</p>
 
       <ul class="checklist">
@@ -480,11 +582,14 @@
     </div>
   </section>
 
-  <!-- Troubleshooting -->
+  <!-- Site Manager: Troubleshooting -->
   <section>
     <div class="container">
-      <h2>Troubleshooting</h2>
-      <p class="section-subtitle">Common issues and what to do.</p>
+      <div class="role-header">
+        <span class="role-label">Site Manager</span>
+        <h2>Troubleshooting</h2>
+      </div>
+      <p class="section-subtitle">Hardware and infrastructure issues that come to you.</p>
 
       <table class="trouble-table">
         <thead>
@@ -495,24 +600,8 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Voter can't connect to WiFi</strong></td>
-            <td>Help them manually connect &mdash; the WiFi name and password are on the poster. Or direct them to a shared tablet that's already connected.</td>
-          </tr>
-          <tr>
-            <td><strong>Captive portal doesn't open</strong></td>
-            <td>Have the voter open any URL in their browser (e.g., example.com). The system will redirect to the ballot page.</td>
-          </tr>
-          <tr>
             <td><strong>Pi crashes or freezes</strong></td>
             <td>Unplug power, wait 10 seconds, plug back in. Already-sealed batches are safe on disk. The current open batch resumes where it left off.</td>
-          </tr>
-          <tr>
-            <td><strong>Voter leaves without submitting</strong></td>
-            <td>Collect the card if possible. No vote was recorded &mdash; the card is unused. Return it to the unissued stack.</td>
-          </tr>
-          <tr>
-            <td><strong>Voter wants to change their vote</strong></td>
-            <td>They can re-scan their QR code and resubmit before polls close. The new vote replaces the old one.</td>
           </tr>
           <tr>
             <td><strong>Router loses power</strong></td>
@@ -532,8 +621,220 @@
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- CHECK-IN & PRINTING                             -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Check-in: Your Station -->
+  <section id="check-in">
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Check-in &amp; Printing</span>
+        <h2>Your Station</h2>
+      </div>
+      <p class="section-subtitle">You're the first person every voter meets. Here's what's on your table.</p>
+
+      <ul class="checklist">
+        <li><strong>Thermal receipt printer.</strong> Connected to the Pi. You'll press a button to print a fresh QR code card for each voter.</li>
+        <li><strong>Voter roll or registration list.</strong> However the organizer is verifying identity &mdash; a printed list, a tablet with names, or a sign-in sheet.</li>
+        <li><strong>A pen.</strong> For checking off names or noting anything unusual.</li>
+        <li><strong>WiFi poster nearby.</strong> Shows the network name, password, and a QR code that auto-joins the WiFi. Point voters to it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Check-in: Voter Check-in Flow -->
   <section>
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Check-in &amp; Printing</span>
+        <h2>Voter Check-in Flow</h2>
+      </div>
+      <p class="section-subtitle">The whole process takes under a minute per voter.</p>
+
+      <ol class="flow">
+        <li>
+          <strong>Verify identity.</strong> Follow whatever process the organizer has established &mdash; check ID against the voter roll, confirm registration, or sign them in. This step is entirely the organizer's process; LANslide doesn't handle identity verification.
+        </li>
+        <li>
+          <strong>Print their card.</strong> Press the print button. The Pi generates a unique vote code and prints a QR card. Hand it to the voter: &ldquo;This is your ballot and your receipt &mdash; you'll take it home.&rdquo;
+        </li>
+        <li>
+          <strong>Brief explanation.</strong> Keep it short: &ldquo;Scan the QR code on your phone, rank the candidates, and submit. When you're done you'll see a big &lsquo;You Voted!&rsquo; screen &mdash; show it to the volunteer at the exit on your way out.&rdquo;
+        </li>
+        <li>
+          <strong>Direct to the voting area.</strong> Point them toward the voting space. If they need help connecting to WiFi, help them before they walk away (see below).
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Check-in: Helping Voters Connect -->
+  <section>
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Check-in &amp; Printing</span>
+        <h2>Helping Voters Connect</h2>
+      </div>
+      <p class="section-subtitle">Most voters connect instantly. Here's how to help the ones who don't.</p>
+
+      <table class="trouble-table">
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Voter can't find the WiFi</strong></td>
+            <td>Point to the poster. The QR code on the poster auto-joins the network &mdash; they can scan it with their camera. Or read them the network name and password to connect manually.</td>
+          </tr>
+          <tr>
+            <td><strong>Captive portal doesn't open</strong></td>
+            <td>Have the voter open any URL in their browser (e.g., example.com). The system will redirect to the ballot page.</td>
+          </tr>
+          <tr>
+            <td><strong>Voter doesn't have a smartphone</strong></td>
+            <td>Hand them one of the shared tablets already connected to the network. The experience is the same.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Check-in: Edge Cases -->
+  <section>
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Check-in &amp; Printing</span>
+        <h2>Edge Cases</h2>
+      </div>
+      <p class="section-subtitle">Unusual situations and how to handle them.</p>
+
+      <table class="trouble-table">
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Voter doesn't have valid ID</strong></td>
+            <td>Follow the organizer's policy. This is their process, not LANslide's. If you're unsure, ask the site manager.</td>
+          </tr>
+          <tr>
+            <td><strong>Voter has questions about how voting works</strong></td>
+            <td>Answer from the <a href="#faq">FAQ</a> below. If you're not sure, point them to the site manager.</td>
+          </tr>
+          <tr>
+            <td><strong>Voter is nervous about the technology</strong></td>
+            <td>Reassure them: &ldquo;It works just like a website on your phone. Scan, tap your choices, hit submit. The exit volunteer will make sure everything went through.&rdquo;</td>
+          </tr>
+          <tr>
+            <td><strong>Printer jam or out of paper</strong></td>
+            <td>Alert the site manager. Thermal printers use standard receipt rolls &mdash; spares should be in the case. No ink needed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- EXIT WORKER                                     -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Exit Worker: Your Station -->
+  <section id="exit-worker">
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Exit Worker</span>
+        <h2>Your Station</h2>
+      </div>
+      <p class="section-subtitle">You're positioned at the exit. You're the last step before a voter leaves.</p>
+
+      <p>Stand near the door where voters exit. Your job is a quick, friendly check &mdash; not an interrogation. The &ldquo;You Voted!&rdquo; screen is large text on a bright background, easy to spot from across the room. Most interactions take one second.</p>
+
+      <ul class="checklist">
+        <li><strong>Face the room, not the door.</strong> You want to see voters approaching, not catch them on the way out.</li>
+        <li><strong>Keep it friendly.</strong> A smile and a quick glance at their phone. That's it for 95% of voters.</li>
+        <li><strong>Have a small box or tray for returned cards.</strong> For the rare voter who didn't submit &mdash; returned cards go back to the check-in table.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Exit Worker: The Exit Check -->
+  <section>
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Exit Worker</span>
+        <h2>The Exit Check</h2>
+      </div>
+      <p class="section-subtitle">What to look for and what to say.</p>
+
+      <ol class="flow">
+        <li>
+          <strong>Voter shows &ldquo;You Voted!&rdquo; screen.</strong> Say &ldquo;You're all set &mdash; have a great day! Keep your card; you can verify your vote later.&rdquo;
+        </li>
+        <li>
+          <strong>No screen visible.</strong> Ask: &ldquo;Would you like help submitting your vote?&rdquo; Most of the time it's someone who closed the browser or got confused. Walk them through re-scanning the QR code if they want help.
+        </li>
+        <li>
+          <strong>Voter declines help or is leaving without voting.</strong> Request the card back: &ldquo;No problem &mdash; can I get the card back? Unsubmitted cards stay in the building.&rdquo; Return the card to the check-in table.
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>Why collect unsubmitted cards?</strong>
+        A card that leaves the building without a submitted vote is a loose end. It could be used by someone else, or it could cause confusion during verification. The exit check catches honest mistakes &mdash; the voter who got confused, closed the browser, or thought they submitted but didn't. It's a one-second interaction that prevents disenfranchisement.
+      </div>
+    </div>
+  </section>
+
+  <!-- Exit Worker: Edge Cases -->
+  <section>
+    <div class="container">
+      <div class="role-header">
+        <span class="role-label">Exit Worker</span>
+        <h2>Edge Cases</h2>
+      </div>
+      <p class="section-subtitle">Less common situations you might encounter.</p>
+
+      <table class="trouble-table">
+        <thead>
+          <tr>
+            <th>Situation</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Voter wants to change their vote</strong></td>
+            <td>They can re-scan their QR code and resubmit before polls close. The new vote replaces the old one. Direct them back to the voting area.</td>
+          </tr>
+          <tr>
+            <td><strong>Voter left without being checked</strong></td>
+            <td>Don't worry. If they submitted, their vote is recorded. If they didn't, the card is unused &mdash; no harm done. It happens.</td>
+          </tr>
+          <tr>
+            <td><strong>Voter is confused about the card</strong></td>
+            <td>Explain: &ldquo;The card is your receipt. After the election, scan it from home to verify your vote was counted. Keep it somewhere safe.&rdquo;</td>
+          </tr>
+          <tr>
+            <td><strong>Voter asks questions you can't answer</strong></td>
+            <td>Point them to the site manager or the <a href="#faq">FAQ section</a> posted at the location. You don't need to know everything &mdash; that's what the site manager is for.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- FAQ (shared)                                    -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <section id="faq">
     <div class="container">
       <h2>Frequently Asked Questions</h2>
       <p class="section-subtitle">Questions voters will ask you &mdash; and what to tell them.</p>
