@@ -654,14 +654,14 @@
           <div class="step-num">3</div>
           <div class="step-text">
             <h3>Get a card</h3>
-            <p>Business-card sized with a QR code. Printed on the spot or from a pre-shuffled stack.</p>
+            <p>Poll worker prints a card with a QR code and your batch ID. This is your receipt &mdash; take it home.</p>
           </div>
         </div>
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-text">
             <h3>Scan the QR</h3>
-            <p>The ballot opens instantly on your phone. No app download needed.</p>
+            <p>On the voting LAN, the ballot opens instantly. No app, no account. Same QR code becomes your verification link after the election.</p>
           </div>
         </div>
         <div class="step">
@@ -675,14 +675,14 @@
           <div class="step-num">6</div>
           <div class="step-text">
             <h3>Submit &amp; keep your card</h3>
-            <p>Your receipt. Verify your vote was counted &mdash; anytime, forever, on a public website.</p>
+            <p>Scan your card at home after the election &mdash; see all 30+ votes in your batch and recognize your own among them.</p>
           </div>
         </div>
       </div>
 
       <div class="steps-footer">
         <strong>No smartphone?</strong> Shared tablets at the location. Same experience.<br>
-        <strong>Want to change your vote?</strong> Same code overwrites the previous one &mdash; a security feature against coercion.
+        <strong>One QR, two modes:</strong> On the LAN it opens your ballot. On the internet it shows your batch's verification page. Same card, different context.
       </div>
     </div>
   </section>
@@ -764,7 +764,7 @@
       <div class="heist">
         <span class="heist-label">The Ocean's Eleven scenario</span>
         <h4>&ldquo;What if someone changes the votes after the election?&rdquo;</h4>
-        <p>Every vote has a cryptographic fingerprint. Those fingerprints are chained together in a Merkle tree and anchored to a public blockchain. Change one vote and the entire hash chain breaks &mdash; visibly, publicly, irreversibly. You'd need to simultaneously rewrite the blockchain, replace every voter's receipt card, and convince every independent auditor who already downloaded the data to forget what they saw.</p>
+        <p>Every batch of votes is cryptographically sealed &mdash; hashed, chained into a Merkle tree, and anchored to a public blockchain. Change one vote and the entire hash chain breaks &mdash; visibly, publicly, irreversibly. You'd need to simultaneously rewrite the blockchain, alter the batch data that every voter in that batch can check, and convince every independent auditor who already downloaded the data to forget what they saw.</p>
         <p class="kicker">They'd be better off using that effort campaigning.</p>
       </div>
     </div>
@@ -818,7 +818,7 @@
         <h4>&ldquo;What if someone intercepts the device during transport?&rdquo;</h4>
         <p>If they swap in a counterfeit device, the hardware attestation fails at the clerk's office. Done.</p>
         <p>So the smarter play: steal the real device, tamper with the votes, put it back. That means breaking the tamper-evident seal <em>twice</em> &mdash; once to take it out, once to reseal it &mdash; without witnesses or cameras noticing. And they'd need to crack the encryption on the vote data to alter it.</p>
-        <p>But suppose they pull all of that off. The device passes attestation because it's the same hardware. The clerk publishes the results. It looks clean &mdash; until voters start checking their receipts. Every voter is holding a card with their vote's cryptographic hash. The moment <em>any one of them</em> looks it up and it doesn't match what was published, the entire precinct is flagged. One voter. That's all it takes.</p>
+        <p>But suppose they pull all of that off. The device passes attestation because it's the same hardware. The clerk publishes the results. It looks clean &mdash; until voters start checking their receipts. Every voter is holding a card with their batch ID. They scan it, see the 30+ votes in their batch, and look for their own rankings. The moment <em>any one of them</em> doesn't recognize their vote, the entire precinct is flagged. One voter. That's all it takes.</p>
         <p>Oh, and they only shifted one precinct &mdash; a couple of points at most.</p>
         <p class="kicker">They'd be better off using that effort campaigning.</p>
       </div>
@@ -917,7 +917,7 @@
         <div class="card">
           <span class="card-label">Free hosting</span>
           <h3>lanslide.us/verify</h3>
-          <p>Every election gets a permanent public page on lanslide.us &mdash; free, forever. Voters look up their receipt hash, download the full dataset, and run the count themselves. No account needed.</p>
+          <p>Every election gets a permanent public page on lanslide.us &mdash; free, forever. Voters scan their card, find their batch, recognize their vote, and download the full dataset. No account needed.</p>
         </div>
         <div class="card">
           <span class="card-label">Your server too</span>
