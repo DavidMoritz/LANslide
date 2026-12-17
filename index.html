@@ -715,6 +715,10 @@
 
       <div class="custody-timeline">
         <div class="custody-step">
+          <h3>Device registered</h3>
+          <p>Before election day, each Pi is fingerprinted &mdash; hardware serial, SD card hash, attestation key &mdash; and recorded in a public ledger. The clerk knows exactly which device belongs to which precinct.</p>
+        </div>
+        <div class="custody-step">
           <h3>Voting day</h3>
           <p>The Pi runs on its own WiFi network at the polling location. No ethernet, no cellular modem, no internet connection. Voters can see it &mdash; there's nothing to hide.</p>
         </div>
@@ -739,6 +743,11 @@
       <div class="custody-callout">
         <strong>Why physical transport matters</strong>
         Elections should have ceremony. The physical handoff &mdash; the sealed case, the witness, the moment of verification &mdash; makes the air gap tangible. It bridges cryptographic proof with the human process election officials and the public already trust.
+      </div>
+
+      <div class="custody-callout" style="margin-top: 16px;">
+        <strong>Distributed by design</strong>
+        Each precinct is an independent, self-contained unit. Even a sophisticated attacker who somehow swapped a device would only affect one precinct &mdash; shifting the overall result by a couple of points at most. And the device fingerprint wouldn't match the pre-registered attestation, so the tampering would be caught before a single vote is published.
       </div>
     </div>
   </section>
