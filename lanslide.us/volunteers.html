@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Guide — LANslide</title>
+  <meta name="description" content="Day-of instructions for LANslide election volunteers: setup, voter flow, batch management, closing procedures, and troubleshooting.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1a365d;
+      --navy-light: #2d4a7a;
+      --gold: #c9a84c;
+      --civic-blue: #2b6cb0;
+      --text: #2d3748;
+      --text-light: #4a5568;
+      --bg: #ffffff;
+      --bg-alt: #f7fafc;
+      --bg-dark: #edf2f7;
+      --border: #e2e8f0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    /* ---- Nav ---- */
+
+    .site-nav {
+      background: var(--navy);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .site-nav a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .site-nav a:hover,
+    .site-nav a.active {
+      color: #fff;
+    }
+
+    .site-nav .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-right: auto;
+    }
+
+    .site-nav .nav-brand .lan {
+      color: var(--gold);
+    }
+
+    /* ---- Layout ---- */
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg-alt);
+    }
+
+    /* ---- Hero (compact) ---- */
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 56px 24px 48px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ---- Typography ---- */
+
+    h2 {
+      font-size: 1.7rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    /* ---- Checklist ---- */
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 10px 0 10px 32px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.98rem;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--navy);
+      border-radius: 4px;
+    }
+
+    .checklist li strong {
+      color: var(--navy);
+    }
+
+    /* ---- Numbered flow ---- */
+
+    .flow {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      counter-reset: flow-counter;
+    }
+
+    .flow li {
+      position: relative;
+      padding: 14px 0 14px 52px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.98rem;
+      counter-increment: flow-counter;
+    }
+
+    .flow li:last-child {
+      border-bottom: none;
+    }
+
+    .flow li::before {
+      content: counter(flow-counter);
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .flow li strong {
+      color: var(--navy);
+    }
+
+    .flow li .note {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* ---- Callout ---- */
+
+    .callout {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--bg);
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    section:nth-child(even) .callout {
+      background: #fff;
+    }
+
+    /* ---- Troubleshooting table ---- */
+
+    .trouble-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+
+    .trouble-table th,
+    .trouble-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .trouble-table thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .trouble-table thead th:first-child {
+      border-radius: 8px 0 0 0;
+    }
+
+    .trouble-table thead th:last-child {
+      border-radius: 0 8px 0 0;
+    }
+
+    .trouble-table tbody tr:nth-child(even) {
+      background: var(--bg-alt);
+    }
+
+    /* ---- FAQ ---- */
+
+    .faq {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+    }
+
+    .faq li {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq li:first-child {
+      padding-top: 0;
+    }
+
+    .faq li:last-child {
+      border-bottom: none;
+    }
+
+    .faq .q {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .faq .a {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+
+    /* ---- Footer ---- */
+
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer .footer-links {
+      margin-top: 12px;
+    }
+
+    footer .footer-credit {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      opacity: 0.65;
+    }
+
+    /* ---- Responsive ---- */
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 20px 36px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .trouble-table {
+        font-size: 0.85rem;
+      }
+
+      .trouble-table th,
+      .trouble-table td {
+        padding: 10px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="site-nav">
+    <a href="/" class="nav-brand"><span class="lan">LAN</span>slide</a>
+    <a href="/organizer">Organizer Guide</a>
+    <a href="/volunteers" class="active">Volunteer Guide</a>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>Volunteer Guide</h1>
+    <p>Day-of instructions for running a LANslide voting location. Setup, voter flow, closing &mdash; everything you need.</p>
+  </header>
+
+  <!-- Setup -->
+  <section>
+    <div class="container">
+      <h2>Setup (Before Polls Open)</h2>
+      <p class="section-subtitle">Allow 15&ndash;20 minutes. It's just a Pi and a router.</p>
+
+      <ul class="checklist">
+        <li><strong>Unpack the Pelican case.</strong> You'll find the Raspberry Pi, a travel router, an ethernet cable, power supplies, and QR code cards.</li>
+        <li><strong>Connect the Pi to the router via ethernet.</strong> Short cable, plug both ends in.</li>
+        <li><strong>Power on the router, then the Pi.</strong> Give it about 60 seconds to boot.</li>
+        <li><strong>Optional: connect HDMI.</strong> If there's a TV or monitor, plug it in for a live results display.</li>
+        <li><strong>Optional: set up shared tablets.</strong> For voters who don't have smartphones. Connect each tablet to the voting WiFi network.</li>
+        <li><strong>Verify the system is running.</strong> Connect your phone to the voting WiFi. The captive portal should open automatically with the ballot page. If it doesn't, open any URL in your browser &mdash; the system will redirect you.</li>
+        <li><strong>Set out QR code cards at the check-in table.</strong> These are issued to voters as they check in.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>That's it</strong>
+        The system is air-gapped &mdash; no internet connection needed, no software to update, no login required. If the captive portal loaded on your phone, you're ready.
+      </div>
+    </div>
+  </section>
+
+  <!-- Voter Flow -->
+  <section>
+    <div class="container">
+      <h2>Voter Flow</h2>
+      <p class="section-subtitle">The whole process takes under 2 minutes per voter.</p>
+
+      <ol class="flow">
+        <li>
+          <strong>Check in.</strong> Verify the voter's identity using whatever process the organizer has established (ID, voter roll, registration list). This step is entirely the organizer's process &mdash; LANslide doesn't handle identity verification.
+        </li>
+        <li>
+          <strong>Issue a card.</strong> Hand the voter a QR code card with a batch ID. This is their ballot and their receipt &mdash; they'll take it home.
+        </li>
+        <li>
+          <strong>Direct to the voting area.</strong> The voter scans the QR code on the LAN. The ballot opens instantly on their phone &mdash; no app to install, no account to create. If they need help connecting to WiFi, assist them (the QR on the poster auto-joins the network).
+        </li>
+        <li>
+          <strong>Exit check.</strong> When the voter leaves, they show their phone to the exit volunteer. A large "You Voted!" screen should be visible &mdash; you can spot it from across the room.
+          <span class="note">No "You Voted!" screen? Ask: "Would you like help submitting your vote?" If they decline or are leaving without voting, request the card back. Unsubmitted cards do not leave the building.</span>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>Why collect unsubmitted cards?</strong>
+        A card that leaves the building without a submitted vote is a loose end. It could be used by someone else, or it could cause confusion during verification. The exit check catches honest mistakes &mdash; the voter who got confused, closed the browser, or thought they submitted but didn't. It's a one-second interaction that prevents disenfranchisement.
+      </div>
+    </div>
+  </section>
+
+  <!-- Batch Management -->
+  <section>
+    <div class="container">
+      <h2>Batch Management</h2>
+      <p class="section-subtitle">The system handles this automatically. Here's what's happening behind the scenes.</p>
+
+      <ul class="checklist">
+        <li><strong>Batches seal automatically.</strong> Once a batch has 30+ votes AND 30+ minutes have passed, it seals itself. You don't need to do anything.</li>
+        <li><strong>Sealed batches are permanent.</strong> Once sealed, a batch's votes are cryptographically fingerprinted and locked. They can't be changed.</li>
+        <li><strong>Final batch rules.</strong> A batch cannot seal within 30 minutes of polls closing. The final batch stays open and absorbs all remaining voters.</li>
+        <li><strong>Close the final batch manually.</strong> After the last voter in line has voted, use the admin interface to close the final batch. This is a single button press.</li>
+        <li><strong>The manual close is logged and public.</strong> The timestamp and the action are recorded and will be visible in the published election data.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Why batches?</strong>
+        Batches are a privacy mechanism. Within a batch of 30+ votes, the votes are shuffled into random order with no individual timestamps. A camera at the door might see who entered during a batch window, but that's the same information as a public voter roll &mdash; who voted, not how. Batches protect the secret ballot while enabling cryptographic verification.
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section>
+    <div class="container">
+      <h2>Closing (After Last Voter)</h2>
+      <p class="section-subtitle">Secure the device for transport to the organizer.</p>
+
+      <ul class="checklist">
+        <li><strong>Close the final batch.</strong> Press the close button in the admin interface after the last voter submits.</li>
+        <li><strong>Power down the Pi.</strong> Hold the power button or use the shutdown command in the admin interface.</li>
+        <li><strong>Seal the Pelican case.</strong> Apply tamper-evident seals as instructed during training.</li>
+        <li><strong>Transport to the organizer's secure location.</strong> Carry the sealed case directly. Do not leave it unattended.</li>
+        <li><strong>Document the handoff.</strong> When you deliver the case, the handoff is witnessed and logged. Note the time, your name, and the recipient.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Why the ceremony?</strong>
+        Physical transport of a sealed device is the same chain-of-custody model as paper ballot boxes. The tamper-evident seal, the witness, the documentation &mdash; these make the air gap tangible and trustworthy to the public. It bridges cryptographic proof with the human process people already understand.
+      </div>
+    </div>
+  </section>
+
+  <!-- Troubleshooting -->
+  <section>
+    <div class="container">
+      <h2>Troubleshooting</h2>
+      <p class="section-subtitle">Common issues and what to do.</p>
+
+      <table class="trouble-table">
+        <thead>
+          <tr>
+            <th>Problem</th>
+            <th>Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Voter can't connect to WiFi</strong></td>
+            <td>Help them manually connect &mdash; the WiFi name and password are on the poster. Or direct them to a shared tablet that's already connected.</td>
+          </tr>
+          <tr>
+            <td><strong>Captive portal doesn't open</strong></td>
+            <td>Have the voter open any URL in their browser (e.g., example.com). The system will redirect to the ballot page.</td>
+          </tr>
+          <tr>
+            <td><strong>Pi crashes or freezes</strong></td>
+            <td>Unplug power, wait 10 seconds, plug back in. Already-sealed batches are safe on disk. The current open batch resumes where it left off.</td>
+          </tr>
+          <tr>
+            <td><strong>Voter leaves without submitting</strong></td>
+            <td>Collect the card if possible. No vote was recorded &mdash; the card is unused. Return it to the unissued stack.</td>
+          </tr>
+          <tr>
+            <td><strong>Voter wants to change their vote</strong></td>
+            <td>They can re-scan their QR code and resubmit before polls close. The new vote replaces the old one.</td>
+          </tr>
+          <tr>
+            <td><strong>Router loses power</strong></td>
+            <td>Plug it back in. Voters will need to reconnect to WiFi, but all vote data is on the Pi (not the router). No data is lost.</td>
+          </tr>
+          <tr>
+            <td><strong>Too many voters, WiFi is slow</strong></td>
+            <td>The system handles 50+ concurrent voters. If the connection feels slow, it's usually a phone issue. Suggest the voter close other apps or use a shared tablet.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>When in doubt, call the organizer</strong>
+        You have the organizer's phone number. If something isn't covered here, call. Most issues are simple, and the organizer can walk you through it.
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-subtitle">Questions voters will ask you &mdash; and what to tell them.</p>
+
+      <ul class="faq">
+        <li>
+          <p class="q">&ldquo;What if I make a mistake on my ballot?&rdquo;</p>
+          <p class="a">No problem. You can re-scan your QR code and resubmit as many times as you want before polls close. Only your most recent submission counts. Tell the voter: &ldquo;Just scan your card again and redo it.&rdquo;</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Is my vote anonymous?&rdquo;</p>
+          <p class="a">Yes. Your vote is grouped into a batch of 30 or more and shuffled into random order. After the election, the batch is published &mdash; but there's no way to tell which vote belongs to which person. Even the people running the election can't connect a vote to a voter.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;What's the QR code on this card for?&rdquo;</p>
+          <p class="a">It does two things. Right now, on this WiFi network, it opens your ballot so you can vote. After the election, when you're at home on regular internet, the same QR code takes you to a verification page where you can confirm your vote was counted.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Do I need to download an app?&rdquo;</p>
+          <p class="a">No. Just scan the QR code with your phone's camera. The ballot opens in your regular web browser. No app, no account, no sign-up.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;I don't have a smartphone.&rdquo;</p>
+          <p class="a">No problem. We have shared tablets you can use. The experience is the same &mdash; just hand them a tablet that's already connected to the network.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Can I take my card home?&rdquo;</p>
+          <p class="a">Yes &mdash; if you've submitted your vote (we'll see the &ldquo;You Voted!&rdquo; screen on your phone). The card is your receipt. After the election, scan it to verify your vote was counted. If you haven't voted yet, we'll need the card back.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Can I vote for just one candidate?&rdquo;</p>
+          <p class="a">Yes. You can rank as many or as few candidates as you like. Ranking just one is perfectly valid.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;How do I know my vote was actually counted?&rdquo;</p>
+          <p class="a">After the election, scan the QR code on your card from home. You'll see every vote in your batch &mdash; 30 or more &mdash; and you can find yours among them. The data is public and independently verifiable by anyone.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;The WiFi isn't working on my phone.&rdquo;</p>
+          <p class="a">Try connecting manually &mdash; the network name and password are on the poster. If that doesn't work, close your WiFi settings and try again, or use one of the shared tablets instead.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;I accidentally closed the browser. Is my vote lost?&rdquo;</p>
+          <p class="a">If you saw the &ldquo;You Voted!&rdquo; screen before closing, your vote is submitted and safe. If you didn't see it, just scan the QR code again &mdash; you can resubmit. Nothing is lost.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Can someone see how I voted?&rdquo;</p>
+          <p class="a">No. Your vote is encrypted the moment you submit it. It's later shuffled into a batch of 30+ votes with no timestamps or identifying information. Nobody &mdash; not the volunteers, not the organizer, not the system developer &mdash; can connect your identity to your vote.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Is this connected to the internet?&rdquo;</p>
+          <p class="a">No. This WiFi network is completely local &mdash; it only connects your phone to the voting device in this room. There's no internet connection at all. Your vote never leaves this building until after polls close.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong style="color: #fff;">LANslide</strong> &mdash; open-source verifiable voting</p>
+      <p class="footer-links">
+        <a href="/organizer">Organizer Guide</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/">Home</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/DavidMoritz/rcv">GitHub</a>
+      </p>
+      <p class="footer-credit">Built by the creator of <a href="https://rankedchoices.com">rankedchoices.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

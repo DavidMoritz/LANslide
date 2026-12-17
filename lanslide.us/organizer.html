@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizer Guide — LANslide</title>
+  <meta name="description" content="End-to-end instructions for running a LANslide election: device registration, election-day operations, post-election verification, and public audit.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #1a365d;
+      --navy-light: #2d4a7a;
+      --gold: #c9a84c;
+      --civic-blue: #2b6cb0;
+      --text: #2d3748;
+      --text-light: #4a5568;
+      --bg: #ffffff;
+      --bg-alt: #f7fafc;
+      --bg-dark: #edf2f7;
+      --border: #e2e8f0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    /* ---- Nav ---- */
+
+    .site-nav {
+      background: var(--navy);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .site-nav a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .site-nav a:hover,
+    .site-nav a.active {
+      color: #fff;
+    }
+
+    .site-nav .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-right: auto;
+    }
+
+    .site-nav .nav-brand .lan {
+      color: var(--gold);
+    }
+
+    /* ---- Layout ---- */
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg-alt);
+    }
+
+    /* ---- Hero (compact) ---- */
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 56px 24px 48px;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ---- Typography ---- */
+
+    h2 {
+      font-size: 1.7rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    /* ---- Checklist sections ---- */
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 10px 0 10px 32px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.98rem;
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--navy);
+      border-radius: 4px;
+    }
+
+    .checklist li strong {
+      color: var(--navy);
+    }
+
+    /* ---- Model comparison ---- */
+
+    .models {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 24px 0;
+    }
+
+    .model-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      background: var(--bg);
+    }
+
+    .model-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .model-card p {
+      font-size: 0.93rem;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .model-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .model-card .best-for {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--civic-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    /* ---- Timeline ---- */
+
+    .timeline {
+      position: relative;
+      margin: 32px 0 0;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--border);
+    }
+
+    .timeline-step {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .timeline-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-step::before {
+      content: '';
+      position: absolute;
+      left: -33px;
+      top: 4px;
+      width: 20px;
+      height: 20px;
+      background: var(--navy);
+      border: 3px solid var(--bg-alt);
+      border-radius: 50%;
+    }
+
+    .timeline-step.highlight::before {
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.2);
+    }
+
+    .timeline-step h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-step p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+
+    /* ---- Callout ---- */
+
+    .callout {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--bg);
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    section:nth-child(even) .callout {
+      background: #fff;
+    }
+
+    section:nth-child(even) .timeline-step::before {
+      border-color: var(--bg-alt);
+    }
+
+    /* ---- FAQ ---- */
+
+    .faq {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+    }
+
+    .faq li {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .faq li:first-child {
+      padding-top: 0;
+    }
+
+    .faq li:last-child {
+      border-bottom: none;
+    }
+
+    .faq .q {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .faq .a {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+
+    /* ---- Footer ---- */
+
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer .footer-links {
+      margin-top: 12px;
+    }
+
+    footer .footer-credit {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      opacity: 0.65;
+    }
+
+    /* ---- Responsive ---- */
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 20px 36px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .models {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 32px;
+      }
+
+      .timeline-step::before {
+        left: -25px;
+        width: 16px;
+        height: 16px;
+      }
+
+      .timeline::before {
+        left: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="site-nav">
+    <a href="/" class="nav-brand"><span class="lan">LAN</span>slide</a>
+    <a href="/organizer" class="active">Organizer Guide</a>
+    <a href="/volunteers">Volunteer Guide</a>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>Organizer Guide</h1>
+    <p>Everything you need to run a LANslide election from start to finish &mdash; before, during, and after election day.</p>
+  </header>
+
+  <!-- Before the Election -->
+  <section>
+    <div class="container">
+      <h2>Before the Election</h2>
+      <p class="section-subtitle">Preparation is the bulk of the work. Election day itself should be uneventful.</p>
+
+      <ul class="checklist">
+        <li><strong>Register each Pi device.</strong> Record the hardware serial number, SD card hash, and attestation key in a public ledger. This fingerprint proves the device hasn't been swapped or tampered with.</li>
+        <li><strong>Assign devices to precincts.</strong> Each Pelican case is labeled for a specific location &mdash; City Hall, Library, Community Center, etc.</li>
+        <li><strong>Configure election parameters.</strong> Set the ballot (candidates, positions), voting window, and number of seats. This is loaded onto each Pi before it ships out.</li>
+        <li><strong>Print QR code cards.</strong> Each card carries a batch ID and a dual-mode QR code. On the voting LAN, the QR opens the ballot. On the internet (after the election), the same QR shows the batch verification page.</li>
+        <li><strong>Choose your election model.</strong> Single-Blind or Double-Blind &mdash; see below.</li>
+        <li><strong>Train your volunteers.</strong> Walk them through the <a href="/volunteers" style="color: var(--civic-blue);">Volunteer Guide</a> and the physical setup.</li>
+      </ul>
+
+      <h3 style="margin-top: 40px; margin-bottom: 16px;">Election Model</h3>
+
+      <div class="models">
+        <div class="model-card">
+          <p class="best-for">When auditability matters</p>
+          <h3>Single-Blind</h3>
+          <p>The organization can trace which code was issued to which person. The public cannot. Enables fraud investigation if needed.</p>
+          <p><em>Use for:</em> Official elections, binding votes, any context where the ability to audit is important.</p>
+        </div>
+        <div class="model-card">
+          <p class="best-for">When anonymity is paramount</p>
+          <h3>Double-Blind</h3>
+          <p>Cards are pre-printed and shuffled. Nobody &mdash; not even the organization &mdash; can trace a vote back to a person.</p>
+          <p><em>Use for:</em> Community design contests, sensitive workplace votes, any context where maximum voter anonymity builds trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- During the Election -->
+  <section>
+    <div class="container">
+      <h2>During the Election</h2>
+      <p class="section-subtitle">Each precinct operates independently. No real-time coordination needed.</p>
+
+      <ul class="checklist">
+        <li><strong>Each location is self-contained.</strong> The Pi, router, and cards are everything the precinct needs. No internet, no connection to other precincts.</li>
+        <li><strong>No action required from you.</strong> Volunteers run the day-of operations at each location. Your job during voting hours is to be available if a problem arises.</li>
+        <li><strong>A precinct can fail without affecting others.</strong> If a Pi crashes, already-sealed batches are safe on disk. The volunteer restarts it and voting continues. Other precincts are completely unaffected.</li>
+        <li><strong>Monitor for issues remotely.</strong> Volunteers can call or text if something goes wrong. Most problems are solvable with "restart the Pi" or "help the voter connect to WiFi."</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Independence is the security model</strong>
+        No precinct trusts any other precinct. Even a sophisticated attack on one location can only shift the overall result by a couple of points at most. The distributed design means there's no single point of failure and no single target worth attacking.
+      </div>
+    </div>
+  </section>
+
+  <!-- After Polls Close -->
+  <section>
+    <div class="container">
+      <h2>After Polls Close</h2>
+      <p class="section-subtitle">The physical handoff and verification process &mdash; this is where trust is made visible.</p>
+
+      <div class="timeline">
+        <div class="timeline-step">
+          <h3>Receive sealed devices</h3>
+          <p>Volunteers power down each Pi, seal the Pelican case with tamper-evident seals, and transport it to your secure location. This is documented and witnessed &mdash; just like a ballot box.</p>
+        </div>
+        <div class="timeline-step highlight">
+          <h3>Verify device attestation</h3>
+          <p>At your secure location, confirm each device's hardware serial and SD card hash match the pre-registered fingerprint. If a device was swapped, this check catches it before a single vote is published.</p>
+        </div>
+        <div class="timeline-step">
+          <h3>Connect to the network</h3>
+          <p>Plug the Pi into ethernet (or a phone hotspot) at your secure location. This is the first time the device touches the internet.</p>
+        </div>
+        <div class="timeline-step highlight">
+          <h3>Witness cryptographic verification</h3>
+          <p>The system verifies vote integrity &mdash; encrypted votes are decrypted, batch hashes are recomputed, and the chain of seals is confirmed unbroken. You witness this process.</p>
+        </div>
+        <div class="timeline-step">
+          <h3>Authorize the upload</h3>
+          <p>You say "go." The batch data is pushed to the central server. No data leaves the device until you authorize it.</p>
+        </div>
+        <div class="timeline-step">
+          <h3>Central server builds the Merkle tree</h3>
+          <p>As each precinct's data arrives, the server collects all batch hashes and builds a Merkle tree. The Merkle root &mdash; a single cryptographic fingerprint covering every vote from every precinct &mdash; is anchored to the blockchain.</p>
+        </div>
+        <div class="timeline-step">
+          <h3>Results go live</h3>
+          <p>The results page is published. Voters can scan their cards and verify their votes were counted. The blockchain anchor is permanent and costs less than a penny.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Public Verification -->
+  <section>
+    <div class="container">
+      <h2>Public Verification</h2>
+      <p class="section-subtitle">After the election, anyone in the world can independently verify the results.</p>
+
+      <ul class="checklist">
+        <li><strong>All batch data is published.</strong> Votes are listed by code, not by name. Every batch from every precinct is downloadable as CSV or JSON.</li>
+        <li><strong>Anyone can run the count.</strong> Download the votes and the open-source counting algorithm. Run it on your laptop. You'll get the same answer the official results show.</li>
+        <li><strong>The blockchain anchor is permanent.</strong> The Merkle root on the blockchain is immutable. If anyone changes a single vote after sealing, the computed root won't match the published one &mdash; and the tampering is visible to everyone.</li>
+        <li><strong>Individual voters can verify too.</strong> Scan the QR on your card. Find your batch. See all 30+ votes in it and recognize your own ballot among them. Your vote was counted, unchanged.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>&ldquo;The election runs for a week. The results are verifiable forever.&rdquo;</strong>
+        The published data is a permanent, static archive &mdash; hostable as flat files with zero infrastructure cost. No server needed, no database, no ongoing maintenance. The blockchain anchor costs nothing to maintain.
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-subtitle">Questions you'll hear from officials, the press, and the public.</p>
+
+      <ul class="faq">
+        <li>
+          <p class="q">&ldquo;How do we know the votes weren't changed?&rdquo;</p>
+          <p class="a">Every batch of votes is cryptographically sealed &mdash; hashed, chained into a Merkle tree, and anchored to a public blockchain. Changing a single vote would break the hash chain, and the mismatch would be visible to anyone who checks. After the election, all votes (by code, not by name) are published. Anyone can download the data, run the count, and independently verify the results match.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;What if a device is tampered with?&rdquo;</p>
+          <p class="a">Every Pi is fingerprinted before election day &mdash; hardware serial, SD card hash, and attestation key recorded in a public ledger. When the device arrives at your secure location after polls close, you verify these fingerprints before anything is published. A swapped or modified device fails this check immediately. Even if tampering somehow passed attestation, voters holding receipt cards can check their batch and flag a discrepancy.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;What if the developer put a backdoor in the code?&rdquo;</p>
+          <p class="a">The code is open source on GitHub. Every line, every commit, every change is public. You can hire any independent security firm to audit it. The counting algorithm is simple enough that a spreadsheet can verify the results. You can't hide a backdoor in a glass house.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;What if a precinct's Pi fails during voting?&rdquo;</p>
+          <p class="a">Already-sealed batches are safe on disk. Restart the Pi and voting continues &mdash; the open batch resumes where it left off. Other precincts are completely unaffected. Each location is an independent, self-contained unit. No precinct depends on any other.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Can someone hack this remotely?&rdquo;</p>
+          <p class="a">The device isn't on the internet. There's no ethernet connected, no cellular modem, no Bluetooth. The Pi creates its own isolated WiFi network that exists only in that room. To attack this system remotely, you'd first need to be physically present at the polling location, on the LAN, during voting hours.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;What if someone steals a stack of QR code cards?&rdquo;</p>
+          <p class="a">Cards are treated with the same chain of custody as paper ballots. They're kept at the check-in table under volunteer supervision, issued one at a time after identity verification. A missing stack would be noticed immediately. And in-person codes can be configured to expire quickly &mdash; a stolen card is useless after the window closes.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Is the voter's identity tied to their vote?&rdquo;</p>
+          <p class="a">That depends on the election model you choose. In Double-Blind mode, nobody &mdash; not even you &mdash; can trace a vote back to a person. In Single-Blind mode, your organization can trace which code was issued to whom (for fraud investigation), but the public cannot. Either way, the published vote data contains codes, not names.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;What does the blockchain actually do?&rdquo;</p>
+          <p class="a">It provides a single, immutable timestamp. After all batch hashes are collected, they're combined into a Merkle tree and the root is written to a public blockchain in one transaction (cost: less than a penny). This creates a permanent, third-party proof that the data existed in exactly this form at exactly this time. It's not storing votes &mdash; it's storing a fingerprint that anyone can check against the published data.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;What if we need to run a recount?&rdquo;</p>
+          <p class="a">The published data is the recount. Download the votes, run the algorithm, get the same answer. There's no ambiguity &mdash; no hanging chads, no misread marks, no interpretation disputes. The data is digital, the algorithm is deterministic, and both are public. A recount produces the same result every time, and anyone can run it.</p>
+        </li>
+        <li>
+          <p class="q">&ldquo;Do we need special IT infrastructure?&rdquo;</p>
+          <p class="a">No. Each precinct runs on a $80 Raspberry Pi and a $30 travel router in a carrying case. No internet connection during voting, no server room, no IT staff on-site. After polls close, you just need an ethernet cable or phone hotspot at your secure location to upload results. Total infrastructure cost per precinct: under $200.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong style="color: #fff;">LANslide</strong> &mdash; open-source verifiable voting</p>
+      <p class="footer-links">
+        <a href="/volunteers">Volunteer Guide</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/">Home</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/DavidMoritz/rcv">GitHub</a>
+      </p>
+      <p class="footer-credit">Built by the creator of <a href="https://rankedchoices.com">rankedchoices.com</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

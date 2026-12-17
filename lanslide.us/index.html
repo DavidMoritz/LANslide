@@ -539,6 +539,39 @@
       opacity: 0.65;
     }
 
+    /* ---- Nav ---- */
+
+    .site-nav {
+      background: var(--navy);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .site-nav a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .site-nav a:hover,
+    .site-nav a.active {
+      color: #fff;
+    }
+
+    .site-nav .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-right: auto;
+    }
+
+    .site-nav .nav-brand .lan {
+      color: var(--gold);
+    }
+
     /* ---- Responsive ---- */
 
     @media (max-width: 600px) {
@@ -593,6 +626,13 @@
   </style>
 </head>
 <body>
+
+  <!-- Nav -->
+  <nav class="site-nav">
+    <a href="/" class="nav-brand"><span class="lan">LAN</span>slide</a>
+    <a href="/organizer">Organizer Guide</a>
+    <a href="/volunteers">Volunteer Guide</a>
+  </nav>
 
   <!-- Hero -->
   <header class="hero">
@@ -948,6 +988,10 @@
     <div class="container">
       <p><strong style="color: #fff;">LANslide</strong> &mdash; open-source verifiable voting</p>
       <p style="margin-top: 8px;">
+        <a href="/organizer">Organizer Guide</a>
+        &nbsp;&middot;&nbsp;
+        <a href="/volunteers">Volunteer Guide</a>
+        &nbsp;&middot;&nbsp;
         <a href="mailto:david@rankedchoices.com">Contact</a>
         &nbsp;&middot;&nbsp;
         <a href="https://github.com/DavidMoritz/rcv">GitHub</a>
