@@ -28,6 +28,16 @@ LANslide is a portable, air-gapped voting system that runs on a Raspberry Pi and
 5. Rank your choices by dragging them into order
 6. Submit — done in under 2 minutes. Keep your card as a receipt.
 
+## Verification & Transparency
+
+Every LANslide election is designed to be publicly verifiable. We provide free hosting for election data at [lanslide.us](https://lanslide.us) — voters can look up their receipt hash, download the full dataset, and run the count themselves.
+
+Organizers can also publish results to their own servers. The data format is standardized — the more mirrors, the more trust.
+
+**We strongly encourage all organizers to publish their election data publicly.** The entire point of verifiable voting is that anyone can check the results. If voters can't verify their receipts, the system isn't working as intended.
+
+*An election that can't be verified is just a black box with extra steps.*
+
 ## Website
 
 [lanslide.us](https://lanslide.us)
